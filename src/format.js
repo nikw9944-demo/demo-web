@@ -6,3 +6,8 @@ export function formatPrice(cents) {
 export function formatDate(iso) {
   return new Date(iso).toDateString();
 }
+
+export function formatAgo(iso, now = Date.now()) {
+  const mins = Math.round((now - new Date(iso)) / 60000);
+  return mins < 60 ? mins + "m ago" : Math.round(mins / 60) + "h ago";
+}
